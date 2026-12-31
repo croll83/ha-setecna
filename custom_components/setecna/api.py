@@ -7,7 +7,9 @@ from datetime import datetime
 import aiohttp
 
 _LOGGER = logging.getLogger(__name__)
-BASE_URL = "https://s5a.eu"
+# "s5a.eu" senza www punta a un solo server, irraggiungibile dal 31/12/2026;
+# "www" passa dal bilanciatore dello stesso portale
+BASE_URL = "https://www.s5a.eu"
 _CSRF_RE = re.compile(r'name="csrf-token"\s+content="([^"]+)"')
 _CSRF_RE2 = re.compile(r'content="([^"]+)"\s+name="csrf-token"')
 
